@@ -1,0 +1,18 @@
+X size: 11500 x 178
+Seizure = 2300, Non-seizure = 9200
+Training set: 9200 segments
+Test set: 2300 segments
+Extracted feature size: 9200 x 6
+
+========== Test Results ==========
+Accuracy           = 0.95957
+Seizure Precision = 0.84952
+Seizure Recall    = 0.96957
+Seizure F1-score  = 0.90558
+Confusion matrix (rows: true; columns: predicted):
+        1761          79
+          14         446
+
+Feature importance saved: feature_importance.png
+
+All finished.
