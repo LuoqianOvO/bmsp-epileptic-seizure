@@ -1,0 +1,36 @@
+CV and tuned SVM results
+Random seed: 42
+Assumed fs: 178 Hz
+Wavelet: db4 level 3
+
+Locked final test: 2300 segments
+Inner grid search metric: F1
+
+C=0.1 gamma=0.001 | inner F1=0.91951 ± 0.01033 | Precision=0.89382 Recall=0.94674
+C=0.1 gamma=0.01 | inner F1=0.92875 ± 0.01009 | Precision=0.88183 Recall=0.98098
+C=0.1 gamma=0.1 | inner F1=0.91926 ± 0.00888 | Precision=0.85627 Recall=0.99239
+C=1 gamma=0.001 | inner F1=0.93371 ± 0.00989 | Precision=0.89534 Recall=0.97554
+C=1 gamma=0.01 | inner F1=0.95084 ± 0.00847 | Precision=0.91636 Recall=0.98804
+C=1 gamma=0.1 | inner F1=0.95954 ± 0.00546 | Precision=0.92881 Recall=0.99239
+C=10 gamma=0.001 | inner F1=0.94790 ± 0.00810 | Precision=0.91513 Recall=0.98315
+C=10 gamma=0.01 | inner F1=0.96345 ± 0.00777 | Precision=0.94010 Recall=0.98804
+C=10 gamma=0.1 | inner F1=0.96784 ± 0.00680 | Precision=0.95456 Recall=0.98152
+C=100 gamma=0.001 | inner F1=0.95479 ± 0.00876 | Precision=0.92573 Recall=0.98587
+C=100 gamma=0.01 | inner F1=0.96991 ± 0.00737 | Precision=0.95967 Recall=0.98043
+C=100 gamma=0.1 | inner F1=0.96699 ± 0.00555 | Precision=0.95497 Recall=0.97935
+
+Best C = 100
+Best gamma = 0.01
+Inner CV best F1 = 0.969913
+
+Tuned SVM locked final test:
+Accuracy = 0.988696
+Precision = 0.959746
+Recall = 0.984783
+F1 = 0.972103
+TN=1821 FP=19 FN=7 TP=453
+
+Full stratified 5-fold CV summary:
+RF: Acc 0.988522 ± 0.004016 | Precision 0.961026 ± 0.014896 | Recall 0.982609 ± 0.006700 | F1 0.971664 ± 0.009771
+Fixed SVM: Acc 0.984261 ± 0.004197 | Precision 0.933631 ± 0.018204 | Recall 0.992174 ± 0.005874 | F1 0.961927 ± 0.009749
+Tuned SVM: Acc 0.988261 ± 0.004170 | Precision 0.961349 ± 0.014131 | Recall 0.980870 ± 0.009771 | F1 0.970973 ± 0.010184

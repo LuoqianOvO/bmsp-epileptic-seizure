@@ -1,0 +1,27 @@
+Extended BMSP experiment results
+Random seed: 42
+Assumed fs: 178 Hz
+Wavelet: db4, level 3
+
+Binary RF | Time | Accuracy=0.97609 | Precision=0.90909 | Recall=0.97826 | F1=0.94241 | TN=1795 FP=45 FN=10 TP=Binary SVM | Time | Accuracy=0.96261 | Precision=0.85551 | Recall=0.97826 | F1=0.91278 | TN=1764 FP=76 FN=10 TP=Binary RF | TimeFreq | Accuracy=0.98957 | Precision=0.96383 | Recall=0.98478 | F1=0.97419 | TN=1823 FP=17 FN=7 TP=Binary SVM | TimeFreq | Accuracy=0.98000 | Precision=0.91400 | Recall=0.99348 | F1=0.95208 | TN=1797 FP=43 FN=3 TP=Binary RF | All | Accuracy=0.98957 | Precision=0.95992 | Recall=0.98913 | F1=0.97430 | TN=1821 FP=19 FN=5 TP=Binary SVM | All | Accuracy=0.98348 | Precision=0.92713 | Recall=0.99565 | F1=0.96017 | TN=1804 FP=36 FN=2 TP=
+5-class RF
+Accuracy = 0.80739
+Macro-F1 = 0.80672
+Weighted-F1 = 0.80672
+Confusion matrix [1 2 3 4 5]:
+447  10  1  2  0  
+21  312  99  3  25  
+3  97  336  7  17  
+0  5  8  381  66  
+0  12  20  47  381  
+
+5-class SVM
+Accuracy = 0.74957
+Macro-F1 = 0.74791
+Weighted-F1 = 0.74791
+Confusion matrix [1 2 3 4 5]:
+444  12  1  3  0  
+19  234  174  9  24  
+2  87  341  9  21  
+1  4  9  346  100  
+0  14  46  41  359  
