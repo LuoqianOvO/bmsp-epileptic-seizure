@@ -34,21 +34,21 @@ Place the scripts and data.csv in the same local folder. Do not upload data.csv 
 
 ## Repository files
 ### Core baseline
-- check_data.m — checks data dimensions, labels and missing values
-- seizure_main.m — baseline Random Forest using the 178 raw values
-- confusion_matrix.png
-- waveform_compare.png
-- feature_importance.png
-- results.txt
+- check_data.m: Data dimensions, labels, and missing-value checks.
+- seizure_main.m: Baseline Random Forest using 178 raw values.
+- confusion_matrix.png: Baseline binary confusion matrix.
+- waveform_compare.png: Example seizure and non-seizure waveforms.
+- feature_importance.png: Baseline Random Forest feature importance.
+- results.txt: Baseline metrics and confusion matrix.
 
 ### Extended feature experiments
-- seizure_extended.m
-- results_extended.txt
-- features_extracted.csv — optional; omit it if GitHub file-size limits apply
+- seizure_extended.m: Time, frequency, and wavelet feature experiments.
+- results_extended.txt: Extended model performance.
+- features_extracted.csv: Extracted features and labels; optional.
 
 ### Cross-validation and tuned SVM
-- seizure_cv_tuned.m
-- results_cv_tuned.txt
+- seizure_cv_tuned.m: Locked test set, SVM tuning, and stratified five-fold validation.
+- results_cv_tuned.txt: Best parameters, locked-test results, and cross-validation summary.
 
 ## How to run
 1. Download the dataset and rename the CSV to data.csv.
