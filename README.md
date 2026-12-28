@@ -6,14 +6,14 @@ This project uses the Kaggle dataset harunshimanto/epileptic-seizure-recognition
 The dataset contains 11500 segments: 2300 seizure segments and 9200 non-seizure segments. The original recordings were divided into short segments before this dataset was created. Therefore, all results are segment-level results from random splits. They are not subject-independent or patient-level clinical results.
 
 ## Research Question
-Can preprocessed EEG segments be classified as seizure or non-seizure using raw-signal baseline models and engineered time, frequency, and wavelet features?
+Can preprocessed EEG segments be classified as seizure or non-seizure using a simple time-domain feature baseline and engineered time, frequency, and wavelet features?
 
 The secondary question is how well the five original classes can be distinguished.
 
 ## Workflow
 1. Load and understand the dataset.
 2. Check dimensions, missing values, and class labels.
-3. Build a Random Forest baseline using 178 raw values.
+3. Build a Random Forest baseline using six simple time-domain features.
 4. Extract time, frequency, and wavelet features.
 5. Compare Random Forest and RBF-SVM models.
 6. Perform five-class classification as an additional analysis.
@@ -26,14 +26,14 @@ The CSV file is not included in this repository. Download it from Kaggle and pla
 
 ## Repository Files
 - check_data.m: Data dimensions, labels, and missing-value checks.
-- seizure_main.m: Baseline Random Forest using 178 raw values.
+- seizure_main.m: Baseline Random Forest using six simple time-domain features.
 - confusion_matrix.png: Baseline binary confusion matrix.
 - waveform_compare.png: Example seizure and non-seizure waveforms.
 - feature_importance.png: Baseline Random Forest feature importance.
 - results.txt: Baseline metrics and confusion matrix.
 - seizure_extended.m: Time, frequency, and wavelet feature experiments.
 - results_extended.txt: Extended model performance.
-- features_extracted.csv: Extracted features and labels; optional.
+- features_extracted.csv: Extracted features and labels; included.
 - seizure_cv_tuned.m: Locked test set, SVM tuning, and stratified five-fold validation.
 - results_cv_tuned.txt: Best parameters, locked-test results, and cross-validation summary.
 
@@ -52,7 +52,7 @@ The CSV file is not included in this repository. Download it from Kaggle and pla
 7. Run seizure_cv_tuned.m.
 
 ## Baseline Result
-The baseline Random Forest uses 178 raw values, balanced class weighting, 200 trees, and a fixed random seed of 42.
+The baseline Random Forest uses six simple time-domain features, equal class priors, 200 trees, and a fixed random seed of 42.
 
 - Accuracy: 0.95957
 - Seizure precision: 0.84952
@@ -107,7 +107,7 @@ In the complete stratified five-fold comparison:
 The two models perform very similarly. The Random Forest has a slightly higher mean F1-score, while the tuned SVM gives strong and stable performance.
 
 ## Conclusion
-Engineered time, frequency, and wavelet features substantially improve seizure-segment recognition over the raw-signal baseline. The full feature Random Forest and the tuned SVM both achieve F1-scores above 0.97. This answers the main research question positively for segment-level classification.
+Engineered time, frequency, and wavelet features substantially improve seizure-segment recognition over the simple six-feature baseline. The full feature Random Forest and the tuned SVM both achieve F1-scores above 0.97. This answers the main research question positively for segment-level classification.
 
 The results do not prove clinical performance. The random segment-level split may place related segments from the same original recording in both training and testing sets. Future evaluation should use subject-independent splits, external data, and validation at the original recording or patient level.
 
