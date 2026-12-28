@@ -43,13 +43,95 @@ The CSV file is not included in this repository. Download it from Kaggle and pla
 - Wavelet Toolbox
 
 ## How to Run
-1. Download the dataset from Kaggle.
-2. Rename the CSV file to data.csv.
-3. Put data.csv and all MATLAB files in the same folder.
-4. Run check_data.m.
-5. Run seizure_main.m.
-6. Run seizure_extended.m.
-7. Run seizure_cv_tuned.m.
+
+### 1. Prepare the dataset
+
+Download the CSV file from Kaggle:
+
+https://www.kaggle.com/datasets/harunshimanto/epileptic-seizure-recognition
+
+Rename the downloaded file to data.csv. The file should contain 11500 rows, 178 signal columns, and one label column.
+
+Place data.csv in the same folder as the MATLAB scripts. The final folder should contain data.csv, check_data.m, seizure_main.m, seizure_extended.m, seizure_cv_tuned.m, and the supporting result files.
+
+The dataset is not included in the GitHub repository because of its size.
+
+### 2. Open MATLAB
+
+Open MATLAB and change the current working folder to the project folder. In the MATLAB Command Window, use the cd command if needed:
+
+```matlab
+cd('C:/path/to/bmsp-epileptic-seizure')
+```
+
+Replace C:/path/to/bmsp-epileptic-seizure with the actual folder path.
+
+### 3. Check the data
+
+Run check_data.m first. It checks the data dimensions, missing values, and class labels.
+
+```matlab
+check_data
+```
+
+The expected dataset size is 11500 by 179, where the first 178 columns are signal values and the final column is the label. The binary task uses label 1 as seizure and labels 2 to 5 as non-seizure.
+
+### 4. Run the baseline model
+
+Run seizure_main.m to train the six-feature Random Forest baseline.
+
+```matlab
+seizure_main
+```
+
+This script extracts mean, variance, kurtosis, maximum, minimum, and RMS from each segment, trains a Random Forest with 200 trees and equal class priors, and saves the baseline metrics and confusion matrix in results.txt. It also generates the baseline figures.
+
+### 5. Run the extended feature experiments
+
+Run seizure_extended.m to extract time-domain, frequency-domain, and wavelet features and compare the extended Random Forest and RBF-SVM models.
+
+```matlab
+seizure_extended
+```
+
+The extracted features are saved in features_extracted.csv. The extended metrics and confusion matrices are saved in results_extended.txt.
+
+### 6. Run cross-validation and SVM tuning
+
+Run seizure_cv_tuned.m to perform the locked-test evaluation, inner stratified five-fold SVM tuning, and complete stratified five-fold comparison.
+
+```matlab
+seizure_cv_tuned
+```
+
+The best C and gamma values, locked-test metrics, and cross-validation summary are saved in results_cv_tuned.txt.
+
+### 7. Run all scripts in one command
+
+After data.csv is placed in the project folder, all scripts can be run in order with:
+
+```matlab
+check_data, seizure_main, seizure_extended, seizure_cv_tuned
+```
+
+### 8. Expected outputs
+
+The scripts generate or update the following files:
+
+- results.txt: baseline metrics and confusion matrix
+- confusion_matrix.png: baseline confusion matrix
+- waveform_compare.png: example seizure and non-seizure waveforms
+- feature_importance.png: baseline feature importance
+- features_extracted.csv: extracted features and labels
+- results_extended.txt: extended model results
+- results_cv_tuned.txt: tuned SVM and cross-validation results
+
+### 9. Common issues
+
+- If MATLAB cannot find data.csv, confirm that the current working folder contains the file and that its name is exactly data.csv.
+- If a toolbox is missing, install the Statistics and Machine Learning Toolbox and Wavelet Toolbox through MATLAB Add-Ons.
+- If a different MATLAB or toolbox version produces slightly different numbers, keep the random seed and model settings unchanged and compare the overall trend rather than expecting identical decimal values.
+- The frequency and wavelet calculations use an assumed sampling rate of 178 Hz because the CSV does not provide the actual sampling rate.
 
 ## Baseline Result
 The baseline Random Forest uses six simple time-domain features, equal class priors, 200 trees, and a fixed random seed of 42.
