@@ -303,15 +303,6 @@ function [TP,TN,FP,FN] = binaryCounts(yTrue, yPred)
     FN = sum(yTrue==1 & yPred==0);
 end
 
-function printBinaryResult(fid, modelName, setName, r)
-    line = sprintf([ ...
-        '%s | %s | Accuracy=%.5f | Precision=%.5f | ', ...
-        'Recall=%.5f | F1=%.5f | TN=%d FP=%d FN=%d TP=%d\n'], ...
-        modelName, setName, r.Accuracy, r.Precision, ...
-        r.Recall, r.F1, r.TN, r.FP, r.FN);
-    fprintf(line);
-    fprintf(fid, line);
-end
 
 function result = runFiveClassRF(Z, y, trIdx, teIdx)
     classes = [1 2 3 4 5];
@@ -382,13 +373,64 @@ function result = calculateFiveMetrics(result, CM)
 end
 
 function printBinaryResult(fid, modelName, setName, r)
-    % 格式串里不写 \n，统一用 %s\n 输出，避免拼接时被吞掉
     line = sprintf(['%s | %s | Accuracy=%.5f | Precision=%.5f | ' ...
-                    'Recall=%.5f | F1=%.5f | TN=%d FP=%d FN=%d TP=%d'], ...
-                    modelName, setName, r.Accuracy, r.Precision, ...
-                    r.Recall, r.F1, r.TN, r.FP, r.FN);
+        'Recall=%.5f | F1=%.5f | TN=%d FP=%d FN=%d TP=%d'], ...
+        modelName, setName, ...
+        r.Accuracy, r.Precision, r.Recall, r.F1, ...
+        r.TN, r.FP, r.FN, r.TP);
 
     fprintf('%s\n', line);
     fprintf(fid, '%s\n', line);
 end
 
+
+function printFiveResult(fid, modelName, r)
+    fprintf('\n===== %s =====\n', modelName);
+    fprintf('Accuracy = %.5f\n', r.Accuracy);
+    fprintf('Macro-F1 = %.5f\n', r.MacroF1);
+    fprintf('Weighted-F1 = %.5f\n', r.WeightedF1);
+
+    fprintf('Confusion matrix:\n');
+    disp(r.CM);
+
+    fprintf('Per-class Precision:\n');
+    disp(r.Precision);
+
+    fprintf('Per-class Recall:\n');
+    disp(r.Recall);
+
+    fprintf('Per-class F1:\n');
+    disp(r.F1);
+
+    fprintf(fid, '\n===== %s =====\n', modelName);
+    fprintf(fid, 'Accuracy = %.5f\n', r.Accuracy);
+    fprintf(fid, 'Macro-F1 = %.5f\n', r.MacroF1);
+    fprintf(fid, 'Weighted-F1 = %.5f\n', r.WeightedF1);
+
+    fprintf(fid, 'Confusion matrix:\n');
+    for i = 1:size(r.CM, 1)
+        fprintf(fid, '%d  ', r.CM(i, :));
+        fprintf(fid, '\n');
+    end
+
+    fprintf(fid, 'Per-class Precision:\n');
+    for i = 1:height(r.Precision)
+        fprintf(fid, '%s: %.5f\n', ...
+            r.Precision.Properties.RowNames{i}, ...
+            r.Precision.Precision(i));
+    end
+
+    fprintf(fid, 'Per-class Recall:\n');
+    for i = 1:height(r.Recall)
+        fprintf(fid, '%s: %.5f\n', ...
+            r.Recall.Properties.RowNames{i}, ...
+            r.Recall.Recall(i));
+    end
+
+    fprintf(fid, 'Per-class F1:\n');
+    for i = 1:height(r.F1)
+        fprintf(fid, '%s: %.5f\n', ...
+            r.F1.Properties.RowNames{i}, ...
+            r.F1.F1(i));
+    end
+end
